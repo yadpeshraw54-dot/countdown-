@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money Countdown - December 29</title>
+<meta name="claude:search" content="A playful money-themed live countdown to December 29, 2026 with days, hours, minutes and seconds. Green banknote background with dollar patterns, falling cash and gold coin digits. Also known as a payday or money-due timer.">
+<style>
+:root{--g1:#0b3d1e;--g2:#14803c;--gold:#ffd54a;--gold2:#c98a00;--ink:#06240f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden;font-family:Georgia,'Times New Roman',serif;color:#fff;
+background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='60' y='75' font-size='60' font-family='Georgia' text-anchor='middle' fill='%23ffffff' fill-opacity='.07'%3E$%3C/text%3E%3C/svg%3E"),
+repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 6px,transparent 6px 12px),
+radial-gradient(circle at 50% 30%,var(--g2),var(--g1) 75%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="rain" aria-hidden="true"></div>
+<main class="wrap">
+<style>
+#rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bill{position:absolute;top:-60px;font-size:28px;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1;width:100%;max-width:640px;text-align:center}
+.note{border:3px double var(--gold);border-radius:22px;padding:26px 14px 22px;background:rgba(4,40,18,.72);backdrop-filter:blur(3px);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 0 40px rgba(255,213,74,.12)}
+.top{font-size:1rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+h1{margin:.25em 0 .1em;font-size:clamp(1.7rem,7vw,2.7rem);text-shadow:0 3px 0 #000a}
+.sub{font-style:italic;opacity:.9;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.coin{aspect-ratio:1/1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,var(--gold2));border:4px solid #fff3b0;box-shadow:0 6px 0 #8a5a00,0 10px 18px rgba(0,0,0,.5),inset 0 0 0 4px rgba(138,90,0,.35);color:var(--ink)}
+.num{font-size:clamp(1.7rem,9vw,3.2rem);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.lbl{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;font-weight:700}
+.bar{height:14px;border-radius:99px;margin:26px 0 8px;background:rgba(0,0,0,.45);border:2px solid var(--gold);overflow:hidden}
+.fill{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,#ffe98a 14px 28px);transition:width 1s linear}
+.small{font-size:.8rem;opacity:.85}
+.done{display:none;font-size:clamp(1.8rem,8vw,2.8rem);font-weight:700;color:var(--gold);padding:30px 0}
+</style>
+<div class="note">
+<div class="top">💰 Payday alert 💰</div>
+<h1>Where's my money?!</h1>
+<div class="sub">Send it before December 29</div>
+<div class="grid" id="grid">
+<div class="coin"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
+<div class="coin"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
+<div class="coin"><div class="num" id="m">--</div><div class="lbl">Minutes</div></div>
+<div class="coin"><div class="num" id="s">--</div><div class="lbl">Seconds</div></div>
+</div>
+<div class="done" id="done">💸 TIME'S UP! Pay now! 💸</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="small">Deadline: Dec 29, 2026 at 12:00 AM (Baghdad time, UTC+3)</div>
+</div>
+</main>
+<script>
+const rain=document.getElementById('rain'),icons=['💵','💸','💰','🪙','💲'];
+for(let i=0;i<22;i++){const e=document.createElement('span');e.className='bill';e.textContent=icons[i%icons.length];
+e.style.left=Math.random()*100+'%';e.style.fontSize=(20+Math.random()*22)+'px';
+e.style.animationDuration=(7+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*14)+'s';rain.appendChild(e)}
+// Fixed instant so everyone sees the same countdown
+const target=Date.parse('2026-12-29T00:00:00+03:00');
+const start=Date.parse('2026-12-01T00:00:00+03:00');
+const $=i=>document.getElementById(i),p=n=>String(n).padStart(2,'0');
+function tick(){
+  const now=Date.now(),left=target-now;
+  if(left<=0){$('grid').style.display='none';$('done').style.display='block';$('fill').style.width='100%';return}
+  const t=Math.floor(left/1000);
+  $('d').textContent=Math.floor(t/86400);
+  $('h').textContent=p(Math.floor(t%86400/3600));
+  $('m').textContent=p(Math.floor(t%3600/60));
+  $('s').textContent=p(t%60);
+  $('fill').style.width=Math.min(100,Math.max(0,(now-start)/(target-start)*100))+'%';
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
